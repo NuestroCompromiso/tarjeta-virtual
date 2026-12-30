@@ -10,7 +10,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Luxurious+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Se añadió Pinyon Script para el monograma K&M -->
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Luxurious+Script&family=Montserrat:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -21,6 +22,7 @@
       --text-dark: #2f4458;
       --text-gold: #1f7fc2;
       --script: 'Great Vibes', cursive;
+      --pinyon: 'Pinyon Script', cursive;
       --ornate-script: 'Luxurious Script', 'Alex Brush', cursive;
       --editorial-serif: 'Cormorant Garamond', 'Cinzel', serif;
       --sans: 'Montserrat', sans-serif;
@@ -68,6 +70,37 @@
       margin-left: 5px;
       fill: var(--terracotta);
       filter: drop-shadow(0 1px 2px rgba(27, 120, 185, 0.25));
+    }
+
+    /* Estilo unificado del monograma K&M (replica MR de la foto) */
+    .mono-km {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      user-select: none;
+    }
+    .mono-km .l-k {
+      font-family: var(--pinyon);
+      font-weight: 400;
+      z-index: 2;
+      margin-right: -0.18em;
+      transform: translateY(-0.04em);
+    }
+    .mono-km .l-amp {
+      font-family: var(--pinyon);
+      font-size: 0.58em;
+      font-weight: 400;
+      z-index: 3;
+      margin: 0 -0.06em;
+      transform: translateY(0.18em);
+    }
+    .mono-km .l-m {
+      font-family: var(--editorial-serif);
+      font-size: 1.08em;
+      font-weight: 400;
+      z-index: 1;
+      transform: translateY(0.05em);
     }
 
     /* Pantalla de bienvenida con sobre */
@@ -165,11 +198,9 @@
     }
 
     .monogram-envelope {
-      font-family: var(--script);
-      font-size: clamp(1.6rem, 5.5vw, 2.8rem);
+      font-size: clamp(1.9rem, 6vw, 3.1rem);
       color: #4f7a99;
       margin-bottom: 2%;
-      letter-spacing: 0px;
       line-height: 1;
     }
 
@@ -249,12 +280,10 @@
       position: absolute;
     }
 
-    .wax-seal span {
-      font-family: var(--script);
+    .wax-seal .mono-km {
       color: #eaf7ff;
-      font-size: clamp(0.95rem, 3.3vw, 1.55rem);
+      font-size: clamp(1rem, 3.6vw, 1.7rem);
       text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
-      user-select: none;
     }
 
     @keyframes titleSoftFall {
@@ -339,9 +368,9 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .hero-monogram { font-family: var(--script); font-size: clamp(3.6rem, 11vw, 6.5rem); line-height: 1; color: #eaf7ff; text-shadow: 0 3px 10px #0007; }
-    .hero-subtitle { font-family: var(--script); font-size: clamp(2.2rem, 7vw, 3.8rem); color: #eaf7ff; margin-top: -6px; text-shadow: 0 2px 8px #0007; }
-    .hero-date { font-family: var(--editorial-serif); font-size: clamp(1.4rem, 4.5vw, 2.4rem); font-weight: 500; letter-spacing: 3px; margin-top: 10px; color: #eaf7ff; text-shadow: 0 2px 8px #0008; }
+    .hero-monogram { font-size: clamp(4.2rem, 13vw, 7.5rem); line-height: 1; color: #EAE3D9; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5); }
+    .hero-subtitle { font-family: var(--pinyon); font-size: clamp(2.4rem, 7.5vw, 4rem); color: #EAE3D9; margin-top: 2px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+    .hero-date { font-family: var(--editorial-serif); font-size: clamp(1.4rem, 4.5vw, 2.4rem); font-weight: 500; letter-spacing: 3px; margin-top: 8px; color: #EAE3D9; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
 
     .section-container { max-width: 850px; margin: 0 auto; padding: clamp(35px, 7vw, 55px) clamp(16px, 4vw, 24px); text-align: center; }
     .music-prompt { font-family: var(--editorial-serif); font-size: clamp(1.1rem, 3.8vw, 1.3rem); margin-bottom: 14px; }
@@ -510,19 +539,25 @@
     <div class="envelope-container-box">
       <img class="envelope-bg-img envelope-img-src" src="e083adb17cefc21b1eb6b92a1c888829.png" alt="Sobre de invitación">
       <div class="envelope-card">
-        <div class="monogram-envelope">K&amp;M</div>
+        <div class="monogram-envelope mono-km">
+          <span class="l-k">K</span><span class="l-amp">&amp;</span><span class="l-m">M</span>
+        </div>
         <div class="polaroids-container">
           <div class="polaroid polaroid-left"><img src="9.jpeg" alt="Foto de los novios 1"></div>
           <div class="polaroid polaroid-right"><img src="1 (141 de 157).jpg" alt="Foto de los novios 2"></div>
         </div>
       </div>
       <img class="envelope-front-img envelope-img-src" src="e083adb17cefc21b1eb6b92a1c888829.png" alt="" aria-hidden="true">
-      <button class="wax-seal" id="open-envelope-btn" title="Abrir invitación" aria-label="Abrir invitación"><span>K&amp;M</span></button>
+      <button class="wax-seal" id="open-envelope-btn" title="Abrir invitación" aria-label="Abrir invitación">
+        <span class="mono-km"><span class="l-k">K</span><span class="l-amp">&amp;</span><span class="l-m">M</span></span>
+      </button>
     </div>
   </div>
 
   <header class="hero-section">
-    <div class="hero-monogram">K&amp;M</div>
+    <div class="hero-monogram mono-km">
+      <span class="l-k">K</span><span class="l-amp">&amp;</span><span class="l-m">M</span>
+    </div>
     <h2 class="hero-subtitle">Nos Casamos</h2>
     <div class="hero-date">31.01.27</div>
   </header>
